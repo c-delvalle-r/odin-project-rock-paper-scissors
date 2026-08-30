@@ -5,7 +5,7 @@ The computer picks one at random, the human picks one through a browser prompt. 
 number of wins each players has.
 */
 
-playGame();
+// playGame();
 
 // The round BEGINS
 function playRound(humanScore, computerScore) {
