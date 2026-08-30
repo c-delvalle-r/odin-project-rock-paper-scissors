@@ -13,7 +13,9 @@ let computerScore = 0;
 const elemHumanScore = document.getElementById('human-score');
 const elemComputerScore = document.getElementById('computer-score');
 const selectionButton = document.querySelectorAll('.selection-button');
-selectionButton.forEach(addEventListener('click', playRound));
+selectionButton.forEach(
+    button => button.addEventListener('click', playRound)
+);
 
 elemHumanScore.textContent = humanScore;
 elemComputerScore.textContent = computerScore;
