@@ -7,23 +7,47 @@ number of wins each players has.
 
 // playGame();
 
+let humanScore = 0;
+let computerScore = 0;
+
+const elemHumanScore = document.getElementById('human-score');
+const elemComputerScore = document.getElementById('computer-score');
+const selectionButton = document.querySelectorAll('.selection-button');
+selectionButton.forEach(addEventListener('click', playRound));
+
+elemHumanScore.textContent = humanScore;
+elemComputerScore.textContent = computerScore;
+
 // The round BEGINS
-function playRound(humanScore, computerScore) {
+function playRound(event) {
     let computerChoice = getComputerChoice();
-    let humanChoice = getHumanChoice();
+    let humanChoice = event.target.textContent.toLowerCase();
+
     let winner = getWinner(humanChoice, computerChoice);
-    [humanScore, computerScore] = updateCounter(winner, humanScore, computerScore);
+    updateCounter(winner);
+
+    let logDiv = document.getElementById('game-log');
+    let gameLog = document.createElement('p');
+    gameLog.setAttribute('class', 'game-log');
+
     if (winner === 'computer_wins') {
-        console.log(`You lose! ${computerChoice} beats ${humanChoice} :(`);
+        gameLog.textContent = `You lose! ${computerChoice} beats ${humanChoice} :(`;
+        logDiv.appendChild(gameLog);
+    
     } else if (winner === 'human_wins') {
-        console.log(`You win! ${humanChoice} beats ${computerChoice}`);
+        gameLog.textContent = `You win! ${humanChoice} beats ${computerChoice}`;
+        logDiv.appendChild(gameLog);
+
     } else if (winner === 'invalid_input') {
-        console.log(`${humanChoice} is not a valid input.`);
+        gameLog.textContent = `${humanChoice} is not a valid input.`;
+        logDiv.appendChild(gameLog);
+        
     } else {
-        console.log('Draw, no harm done.');
+        gameLog.textContent = 'Draw, no harm done.';
+        logDiv.appendChild(gameLog);
     }
 
-    return [humanScore, computerScore]
+    logDiv.appendChild(gameLog);
 }
 
 // The computer picks one option randomly
@@ -37,12 +61,6 @@ function getComputerChoice() {
         case 2:
             return 'scissors';
     }
-}
-
-// The human gets prompted to input an option
-function getHumanChoice() {
-    let choice = prompt('Choose: rock, paper or scissors').toLowerCase();
-    return choice;
 }
 
 // The input gets validated ---- ASSUME A VALID INPUT FOR NOW
@@ -80,13 +98,15 @@ function getWinner(humanChoice, computerChoice) {
 }
 
 // The winner counter is incremented by one
-function updateCounter(winner, humanScore, computerScore) {
+function updateCounter(winner) {
     if (winner === 'human_wins') {
         humanScore++;
+        elemHumanScore.textContent = humanScore;
     } else if (winner === 'computer_wins') {
         computerScore++;
+        elemComputerScore.textContent = computerScore;
     }
-    return [humanScore, computerScore];
+    // return [humanScore, computerScore];
 }
 
 // Logic to play 5 rounds before deciding a final winner

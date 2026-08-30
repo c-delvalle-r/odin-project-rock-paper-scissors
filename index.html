@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Game: Rock Paper Scissors</title>
-    <script src="scripts/script.js"></script>
+    <script src="scripts/script.js" defer></script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,12 +14,12 @@
     <button class="selection-button">Scissors</button>
     <div class="scoreboard">
         <span>Human</span>
-        <span>0</span>
+        <span id="human-score">0</span>
         <span>-</span>
-        <span>0</span>
+        <span id="computer-score">0</span>
         <span>Computer</span>
     </div>
-    <div class="results">
+    <div id="game-log">
         <p class="results-title">Results</p>
     </div>
 </body>
